@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MED1019 – Respiratory System Active‑Recall Quiz</title>
+<style>
+body{font-family:"Segoe UI",sans-serif;margin:0;background:#f4f8fb;color:#222;}
+header{background:#0077b6;color:#fff;text-align:center;padding:1rem;}
+.progress-container{width:100%;background:#d6ecfa;height:8px;}
+.progress-bar{height:8px;background:#0096c7;width:0%;transition:width .3s ease;}
+.card{background:#fff;max-width:760px;width:92%;margin:2rem auto;padding:2rem;border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);}
+h2{color:#023e8a;}
+button{background:#0077b6;color:#fff;border:none;padding:.7rem 1.2rem;border-radius:5px;cursor:pointer;margin-top:1rem;}
+button:hover{background:#0096c7;}
+.explanation{margin-top:1rem;background:#e9f5ff;border-left:5px solid #0077b6;padding:1rem;border-radius:5px;}
+.hidden{display:none;}
+footer{text-align:center;color:#555;padding:1rem;font-size:.9rem;}
+</style>
+</head>
+<body>
+<header>
+  <h1>MED1019 – Respiratory System Active‑Recall Quiz</h1>
+  <p>Hole’s Essentials of Human Anatomy & Physiology (Ch 16)</p>
+</header>
+
+<div class="progress-container"><div id="progressBar" class="progress-bar"></div></div>
+
+<div class="card" id="card">
+  <h2 id="question"></h2>
+  <div id="explanation" class="explanation hidden"></div>
+  <button id="checkBtn" onclick="showAnswer()">Check Answer</button>
+  <button id="nextBtn" class="hidden" onclick="nextQuestion()">Next Question →</button>
+</div>
+
+<footer>Chapter 16 – Respiratory System  |  MED1019 Anatomy & Physiology</footer>
+
+<script>
+let qBank=[
+// ---------- 🫁 Introduction & Overview ----------
+{q:"1. What are the five events included in the process of respiration?",
+a:"✅ Ventilation (breathing), External respiration, Gas transport, Internal respiration, and Cellular respiration.",
+e:"These steps move O₂ from the atmosphere to cells and CO₂ in the reverse direction. Each stage depends on the others for complete gas exchange."},
+{q:"2. What is the ultimate purpose of cellular respiration?",
+a:"✅ To generate ATP by oxidizing nutrients using oxygen and releasing carbon dioxide as waste.",
+e:"ATP stores biochemical energy for muscular and cellular work; oxygen is vital for efficient ATP production, and CO₂ must be expelled to maintain acid‑base balance."},
+{q:"3. List two main functions of the respiratory system other than gas exchange.",
+a:"✅ Sound production and maintenance of blood pH.",
+e:"The respiratory system also filters, warms, and humidifies incoming air and houses sensory receptors for smell (olfaction)."},
+{q:"4. How does the respiratory system help regulate blood pH?",
+a:"✅ By controlling the exhalation of CO₂ which forms carbonic acid in blood.",
+e:"Increased ventilation lowers CO₂ → reduces H⁺ → raises pH. Conversely, reduced ventilation retains CO₂ and lowers pH."},
+{q:"5. Why must carbon dioxide be excreted from the body?",
+a:"✅ Because dissolved CO₂ forms carbonic acid that disrupts the acid–base balance of blood.",
+e:"Failure to remove CO₂ leads to acidosis and depresses neural activity, ultimately impairing cellular function."},
+
+// ---------- 🩸 Organs of the Respiratory System ----------
+{q:"6. Which 4 structures form the upper respiratory tract?",
+a:"✅ Nose, nasal cavity, paranasal sinuses, and pharynx.",
+e:"These structures filter, humidify, and warm incoming air before it passes to the lower tract for gas exchange."},
+{q:"7. Which 4 organs belong to the lower respiratory tract?",
+a:"✅ Larynx, trachea, bronchial tree, and lungs.",
+e:"They conduct air into microscopic alveoli where exchange occurs between air and blood."},
+{q:"8. What is the role of nasal conchae inside the nasal cavity?",
+a:"✅ To increase surface area and create turbulence to warm, moisten, and filter air before it reaches the lungs.",
+e:"The scroll‑shaped bones are lined with mucosa containing ciliated epithelium and mucus‑secreting cells."},
+{q:"9. How are particles trapped in nasal mucus removed from the body?",
+a:"✅ Cilia move the mucus toward the pharynx where it is swallowed and digested by gastric juice.",
+e:"This self‑cleaning mechanism keeps airways clear of dust and microbes through the mucociliary escalator."},
+{q:"10. What are the functions of paranasal sinuses?",
+a:"✅ They reduce the weight of the skull and serve as resonating chambers for the voice.",
+e:"Sinuses are air‑filled spaces within cranial bones that open into the nasal cavity and are lined by continuous mucosa."},
+{q:"11. Name the three subdivisions of the pharynx.",
+a:"✅ Nasopharynx, Oropharynx, and Laryngopharynx.",
+e:"Each functions as a shared passage for air and/or food and plays a role in speech resonance."},
+{q:"12. Where is the larynx located relative to trachea and pharynx?",
+a:"✅ Between the pharynx (above) and the trachea (below).",
+e:"It acts as an air passage and a guardian to prevent foreign objects entering the trachea."},
+{q:"13. Which cartilages form the framework of the larynx?",
+a:"✅ Thyroid, Cricoid, and Epiglottic cartilages plus small paired ones like arytenoid cartilages.",
+e:"These cartilages provide structure and protect the vocal cords, allowing passage and phonation."},
+{q:"14. What are true and false vocal cords, and how do they differ in function?",
+a:"✅ True vocal cords vibrate to produce sound; False vocal cords help close the glottis during swallowing.",
+e:"Sound pitch is altered by adjusting tension on the true cords, while false cords have no voice role."},
+{q:"15. What happens to the epiglottis during swallowing?",
+a:"✅ It folds down to cover the glottis, preventing food or liquid from entering the larynx.",
+e:"Normally it stands upright during breathing and bends down only when swallow reflex is triggered."},
+
+// ---------- 💨 Trachea & Bronchial Tree ----------
+{q:"16. What is the main function of the trachea, and how is it kept open?",
+a:"✅ It serves as the main air passage to the bronchi and is supported by C‑shaped cartilage rings.",
+e:"The rings provide rigidity while the open posterior part allows esophageal expansion during swallowing."},
+{q:"17. What type of tissue lines the inner wall of the trachea, and what is its function?",
+a:"✅ Ciliated pseudostratified columnar epithelium with goblet cells that produce mucus.",
+e:"Cilia sweep trapped particles upward toward the pharynx for removal, maintaining clean airways."},
+{q:"18. Identify the sequence of bronchial tree branches from trachea to alveoli.",
+a:"✅ Trachea → Primary bronchi → Secondary (lobar) → Tertiary (segmental) → Bronchioles → Terminal bronchioles → Respiratory bronchioles → Alveolar ducts → Alveolar sacs → Alveoli.",
+e:"This branching arrangement distributes air evenly throughout both lungs ending in gas‑exchange units."},
+{q:"19. At which level of the bronchial tree does gas exchange begin?",
+a:"✅ At the respiratory bronchioles where alveoli start to appear on their walls.",
+e:"Although terminal bronchioles only conduct air, respiratory bronchioles mark the transition to exchange zones."},
+{q:"20. How do cartilage and smooth muscle composition change along the bronchial tree?",
+a:"✅ Cartilage gradually decreases and disappears in bronchioles while smooth muscle increases.",
+e:"This permits bronchioles to alter diameter for airflow regulation even without supporting cartilage."},
+{q:"21. Explain bronchodilation and bronchoconstriction, and when each occurs.",
+a:"✅ Bronchodilation (enlargement of airways) occurs with sympathetic stimulation; Bronchoconstriction (narrowing) occurs during parasympathetic activity or allergic reactions.",
+e:"These diameter changes control air resistance and affect ventilation efficiency."},
+
+// ---------- 🌬️ Lungs & Pleura ----------
+{q:"22. How are the right and left lungs structurally different?",
+a:"✅ Right lung has three lobes (superior, middle, inferior); Left lung has two lobes (superior, inferior) and a cardiac notch.",
+e:"The difference accommodates the heart; each lobe is supplied by a lobar bronchus."},
+{q:"23. What are the visceral and parietal pleura?",
+a:"✅ Visceral pleura covers lung surfaces; Parietal pleura lines thoracic cavity.",
+e:"Their connection through serous fluid forms a closed cavity allowing smooth movement during breathing."},
+{q:"24. What is the function of pleural fluid?",
+a:"✅ Acts as a lubricant and creates surface tension bonding lungs to the thoracic wall.",
+e:"This ensures lungs expand and recoil with chest movements without friction."},
+{q:"25. What is the pleural cavity, and how does it assist breathing?",
+a:"✅ It’s the potential space between visceral and parietal pleura filled with serous fluid.",
+e:"When thoracic volume changes, pressure in the pleural space translates the movement to the lungs, allowing ventilation."},
+
+// ---------- 🫀 Mechanics of Breathing ----------
+{q:"26. Define ventilation, inspiration, and expiration.",
+a:"✅ Ventilation is air movement into and out of lungs; Inspiration (inhalation) draws air in; Expiration (exhalation) expels air out.",
+e:"These steps depend on pressure changes produced by respiratory muscle activity and lung elasticity."},
+{q:"27. How does air move in and out of the lungs in terms of pressure differences?",
+a:"✅ Air flows from areas of higher to lower pressure.",
+e:"During inspiration, lung pressure drops below atmospheric; during expiration, it rises above atmospheric — creating inward and outward flow."},
+{q:"28. Which muscles are responsible for normal quiet inspiration?",
+a:"✅ The diaphragm and external intercostal muscles.",
+e:"Their contraction enlarges thoracic volume by flattening diaphragm and elevating rib cage, reducing intrapulmonary pressure."},
+{q:"29. Which additional muscles assist in maximal inspiration (deep breathing)?",
+a:"✅ Pectoralis minor, Sternocleidomastoid, and Scalene muscles.",
+e:"These accessory muscles elevate the ribs and sternum, expanding the chest cavity beyond normal limits for deep inhalation."},
+{q:"30. What is surfactant, and what is its function in alveoli?",
+a:"✅ A phospholipid and protein mix secreted by type II alveolar cells that reduces surface tension and prevents alveolar collapse.",
+e:"By lowering cohesion between water molecules, surfactant stabilizes alveoli and maintains equal inflation throughout the lungs."},
+{q:"31. Why is expiration normally passive?",
+a:"✅ Because it results from elastic recoil of lung tissue and relaxation of respiratory muscles, not active muscle contraction.",
+e:"As the diaphragm and intercostals relax, elastic properties reduce lung volume, raising pressure and forcing air out."},
+{q:"32. Which muscles are engaged during forced expiration?",
+a:"✅ Internal intercostal muscles and abdominal wall muscles (rectus abdominis, obliques).",
+e:"They compress the rib cage and push the diaphragm upward, expelling more air than during normal breathing."},
+{q:"33. What is the effect of the diaphragm relaxing during expiration?",
+a:"✅ It moves upward into the thoracic cavity reducing chest volume and increasing intrapulmonary pressure so air exits the lungs.",
+e:"Abdominal viscera recoil against the diaphragm to help push air out and establish resting lung volume."}
+];
+// ---------- 🧠 Control of Breathing ----------
+qBank.push(
+{q:"34. Where are the respiratory control centers located in the brainstem?",
+a:"✅ In the medulla oblongata and pons of the brainstem.",
+e:"These areas generate rhythmic breathing signals and coordinate inspiration and expiration patterns."},
+{q:"35. What are the functions of the ventral and dorsal respiratory groups in the medulla?",
+a:"✅ Dorsal group controls basic rhythmic inspiration; Ventral group participates in forced breathing and expiratory signals.",
+e:"Together they establish the fundamental breathing cycle and muscle activation."},
+{q:"36. How does the pontine respiratory group contribute to breathing?",
+a:"✅ It modifies breathing rhythm for smooth transition between inspiration and expiration.",
+e:"Input from the pons adapts respiration to speech, exercise, and emotional states."},
+{q:"37. What kinds of receptors detect changes in CO₂ and pH levels?",
+a:"✅ Chemoreceptors — central (in medulla) and peripheral (aortic & carotid bodies).",
+e:"They sense chemical changes in blood and cerebrospinal fluid to adjust ventilation rate and depth."},
+{q:"38. How do central chemoreceptors in the medulla respond to rising CO₂ or H⁺ levels?",
+a:"✅ They increase the rate and depth of breathing to eliminate CO₂ and restore normal pH.",
+e:"CO₂ diffuses into CSF forming carbonic acid which dissociates → H⁺ stimulates neurons → hyperventilation reflex."},
+{q:"39. Where are peripheral chemoreceptors located, and what do they detect?",
+a:"✅ In the carotid and aortic bodies; they detect low arterial PO₂ as well as pH changes.",
+e:"When oxygen levels drop, they send signals to increase ventilation to improve oxygen uptake."},
+{q:"40. Which chemical exerts the greatest influence on breathing rate under normal conditions?",
+a:"✅ Carbon dioxide has the strongest effect through pH changes in CSF and blood.",
+e:"Small variations in CO₂ quickly alter breathing whereas O₂ must fall considerably to trigger large responses."},
+{q:"41. What is the inflation reflex, and why is it important?",
+a:"✅ A protective reflex that prevents over‑inflation of the lungs by inhibiting inspiratory neurons.",
+e:"Stretch receptors in bronchi/bronchioles send signals via the vagus nerve when lungs expand excessively."},
+{q:"42. How do emotions, pain, and voluntary control affect breathing patterns?",
+a:"✅ Higher brain centers (limbic system, cortex) can override the medullary rhythm temporarily.",
+e:"Cry, laugh, talk, or voluntarily hold breath modify signal output to respiratory muscles."},
+{q:"43. What happens to ventilation during hyperventilation?",
+a:"✅ Rapid deep breathing lowers blood CO₂ → reduces H⁺ → raises pH → may cause dizziness or loss of drive to breathe.",
+e:"Because CO₂ drops excessively, the next breath is delayed until levels recover to restart the cycle."},
+
+// ---------- 🫧 Alveolar Structure & Gas Exchange ----------
+{q:"44. Describe the structure of the respiratory membrane.",
+a:"✅ It is the thin barrier (~0.5 µm) between alveolar air and capillary blood.",
+e:"Allows rapid diffusion of gases due to its large surface area and minimal thickness made of cell and basement layers."},
+{q:"45. What three cell layers form the respiratory membrane?",
+a:"✅ Alveolar epithelium (Type I cells), fused basement membranes, and capillary endothelium.",
+e:"Together they form a continuous sheet for efficient O₂ and CO₂ exchange by simple diffusion."},
+{q:"46. What is the principle of partial pressure in gas exchange?",
+a:"✅ Each gas diffuses independently from high to low partial pressure until equilibrium.",
+e:"This gradient drives oxygen into blood and carbon dioxide into alveoli simultaneously."},
+{q:"47. Explain how differences in PO₂ and PCO₂ between alveoli and blood drive diffusion.",
+a:"✅ Alveolar PO₂ (≈ 104 mm Hg) > blood PO₂ (≈ 40 mm Hg), so O₂ moves into blood; Blood PCO₂ (≈ 45) > alveolar PCO₂ (≈ 40), so CO₂ diffuses out.",
+e:"The maintenance of these gradients relies on ventilation and perfusion balance for continuous exchange."},
+{q:"48. List four factors that increase rate of gas diffusion across the membrane.",
+a:"✅ Greater surface area, shorter diffusion distance, larger pressure difference, and higher temperature.",
+e:"These factors enhance kinetic activity and available interface for molecular exchange."},
+{q:"49. What happens when alveolar surface area decreases, as in emphysema?",
+a:"✅ Gas exchange efficiency declines and blood O₂ levels fall while CO₂ retention increases.",
+e:"Loss of alveolar walls reduces diffusion surface and elastic recoil causing breathing difficulty."},
+
+// ---------- 🧬 Gas Transport – Oxygen ----------
+{q:"50. How is oxygen transported in the blood?",
+a:"✅ Mainly bound to hemoglobin inside red blood cells and a small amount dissolved in plasma.",
+e:"Each hemoglobin molecule can carry 4 O₂ molecules forming oxyhemoglobin in oxygen‑rich conditions."},
+{q:"51. What percentage of O₂ is carried in RBCs vs. plasma?",
+a:"✅ About 98–99 % in RBCs (bound to hemoglobin) and 1–2 % dissolved in plasma.",
+e:"The dissolved portion establishes the PO₂ that determines O₂ loading and unloading."},
+{q:"52. What is oxyhemoglobin, and when does it form?",
+a:"✅ A compound of hemoglobin and oxygen that forms in lungs where PO₂ is high.",
+e:"At tissues where PO₂ is lower and CO₂ / temperature is higher, oxyhemoglobin dissociates to release O₂."},
+{q:"53. Under what conditions will oxyhemoglobin release oxygen more readily?",
+a:"✅ Low PO₂, high CO₂, high temperature, and low pH (Bohr effect).",
+e:"These conditions occur in active tissues that require more oxygen delivery for metabolism."},
+{q:"54. Define hypoxia and state common causes.",
+a:"✅ Deficiency in oxygen delivery to tissues; causes include high altitude, anemia, poor circulation, or respiratory disease.",
+e:"Prolonged hypoxia impairs cellular metabolism, leading to fatigue or tissue damage."},
+
+// ---------- 💨 Gas Transport – Carbon Dioxide ----------
+{q:"55. List the three forms in which carbon dioxide is transported in the blood.",
+a:"✅ (1) Dissolved in plasma (~7 %), (2) Bound to hemoglobin as carbaminohemoglobin (~23 %), (3) As bicarbonate ions (~70 %).",
+e:"This distribution permits efficient exchange and buffering of CO₂ levels in body fluids."},
+{q:"56. What is carbaminohemoglobin?",
+a:"✅ A compound of CO₂ bound to the globin portion of hemoglobin.",
+e:"This binding is reversible and favored in systemic capillaries where PCO₂ is high."},
+{q:"57. Describe formation of bicarbonate ions inside red blood cells.",
+a:"✅ CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻ (catalyzed by carbonic anhydrase).",
+e:"The HCO₃⁻ is exchanged for Cl⁻ (chloride shift) and dissolved in plasma for transport."},
+{q:"58. How does hemoglobin act as a buffer in CO₂ transport?",
+a:"✅ It binds the liberated H⁺ ions when H₂CO₃ dissociates, maintaining blood pH.",
+e:"Oxyhemoglobin releases O₂ and then buffers H⁺, preventing excess acidity in red cells."},
+{q:"59. What happens to bicarbonate ions in the lungs during expiration?",
+a:"✅ They re‑enter RBCs, combine with H⁺ to form carbonic acid which dissociates to CO₂ and H₂O.",
+e:"The released CO₂ diffuses into alveoli and is exhaled, completing the transport cycle."},
+
+// ---------- 📈 Respiratory Volumes & Capacities ----------
+{q:"60. Define tidal volume (TV), inspiratory reserve volume (IRV), expiratory reserve volume (ERV), and residual volume (RV).",
+a:"✅ TV ≈ 500 mL of air moved each breath; IRV = extra inhaled air after TV; ERV = extra exhaled air beyond TV; RV = air remaining after max exhalation.",
+e:"These volumes reflect lung capacity and reserve used during different breathing intensities."},
+{q:"61. What are vital capacity (VC) and total lung capacity (TLC)?",
+a:"✅ VC = IRV + TV + ERV (max movable air); TLC = VC + RV (total amount lung can contain).",
+e:"VC represents usable capacity while TLC shows overall lung volume including residual air."},
+{q:"62. Why can residual volume not be measured directly by spirometry?",
+a:"✅ Because it remains in the lungs and cannot be exhaled into the spirometer.",
+e:"Special techniques like helium dilution or body plethysmography are required to calculate RV."},
+
+// ---------- 🌄 Application / Integration ----------
+{q:"63. What happens to ventilation when CO₂ levels in arterial blood rise?",
+a:"✅ Chemoreceptors stimulate increased breathing rate and depth to eliminate excess CO₂.",
+e:"Restoration of acid–base homeostasis brings pH back to normal range (~7.4)."},
+{q:"64. Why does hyperventilation allow you to hold your breath longer?",
+a:"✅ It reduces arterial CO₂ so it takes longer to accumulate enough to stimulate the urge to breathe.",
+e:"However prolonged hyperventilation can cause alkalosis and syncope by reducing cerebral blood flow."},
+{q:"65. How does exercise alter ventilation, blood gas levels and oxygen delivery?",
+a:"✅ Ventilation and cardiac output increase so that O₂ use and CO₂ production remain balanced.",
+e:"Enhanced perfusion and oxygen release by hemoglobin meet muscle metabolic demands."},
+{q:"66. What is the effect of high altitude on hemoglobin’s affinity for oxygen?",
+a:"✅ Low ambient PO₂ reduces hemoglobin saturation and stimulates increased ventilation and 2,3‑BPG production.",
+e:"Shift of the O₂ dissociation curve to the right enhances oxygen unloading to tissues."},
+{q:"67. Why does acclimatization lead to an increase in red blood cell production?",
+a:"✅ Kidneys release erythropoietin in response to hypoxia to stimulate RBC formation.",
+e:"More RBCs increase hemoglobin content raising oxygen carrying capacity to compensate for lower PO₂."}
+);
+
+// ---------- QUIZ ENGINE ----------
+let current=0;
+const qEl=document.getElementById("question");
+const expEl=document.getElementById("explanation");
+const checkBtn=document.getElementById("checkBtn");
+const nextBtn=document.getElementById("nextBtn");
+const bar=document.getElementById("progressBar");
+
+function showQuestion(){
+ let q=qBank[current];
+ qEl.textContent=q.q;
+ expEl.innerHTML=`<strong>${q.a}</strong><br>${q.e}`;
+ expEl.classList.add("hidden");
+ checkBtn.classList.remove("hidden");
+ nextBtn.classList.add("hidden");
+ let progress=((current)/qBank.length)*100;
+ bar.style.width=progress+"%";
+}
+
+function showAnswer(){
+ expEl.classList.remove("hidden");
+ checkBtn.classList.add("hidden");
+ nextBtn.classList.remove("hidden");
+}
+
+function nextQuestion(){
+ current++;
+ if(current<qBank.length){showQuestion();}
+ else{
+   qEl.textContent="🎉 Quiz Complete!";
+   expEl.innerHTML=`You’ve finished all ${qBank.length} questions.<br><br>
+   Review your notes or restart the file to practice again.`;
+   expEl.classList.remove("hidden");
+   checkBtn.classList.add("hidden");
+   nextBtn.classList.add("hidden");
+   bar.style.width="100%";
+ }
+}
+
+showQuestion();
+</script>
+</body>
+</html>
